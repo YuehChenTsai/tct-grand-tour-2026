@@ -2,29 +2,49 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "TCT 切地瓜",
-  description: "2026 中秋四日台灣縱走行動指南",
+  title: {
+    default: "TCT 切地瓜｜四天縱走旅程夥伴",
+    template: "%s｜TCT 切地瓜",
+  },
+  description: "鵝鑾鼻至富貴角四天三夜自駕縱走：完整時間線、正視路線圖、補給、救援與官方即時查詢入口。",
+  applicationName: "TCT 切地瓜",
+  authors: [{ name: "TCT Grand Tour" }],
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
+  },
+  openGraph: {
+    title: "TCT 切地瓜｜鵝鑾鼻至富貴角",
+    description: "四天三夜汽車縱走的手機旅程夥伴。",
+    type: "website",
+    locale: "zh_TW",
+    images: [
+      {
+        url: "/og.png",
+        width: 1728,
+        height: 902,
+        alt: "TCT 切地瓜，鵝鑾鼻至富貴角四天三夜路線",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "TCT 切地瓜｜鵝鑾鼻至富貴角",
+    description: "四天三夜汽車縱走的手機旅程夥伴。",
+    images: ["/og.png"],
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  maximumScale: 5,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ecefea" },
-    { media: "(prefers-color-scheme: dark)", color: "#101a22" },
-  ],
+  themeColor: "#0e2c38",
+  colorScheme: "light",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="zh-Hant">
       <body>{children}</body>
