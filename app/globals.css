@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "TCT Sans";
+  src: url("/fonts/tct-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TCT Serif";
+  src: url("/fonts/tct-serif.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   --paper: #e9eae4;
   --paper-deep: #dcdfd8;
@@ -15,8 +31,8 @@
   --line: rgba(22, 50, 58, 0.16);
   --line-strong: rgba(22, 50, 58, 0.28);
   --shadow: 0 18px 46px rgba(12, 35, 43, 0.13);
-  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
-  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --serif: "TCT Serif", "Noto Serif TC", "Songti TC", serif;
+  --sans: "TCT Sans", "Noto Sans TC", "PingFang TC", sans-serif;
 }
 
 * {
@@ -35,6 +51,7 @@ body {
   color: var(--ink);
   background-color: #cdd5d3;
   font-family: var(--sans);
+  font-synthesis: none;
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -63,6 +80,17 @@ a {
 img {
   display: block;
   max-width: 100%;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .app-shell {
@@ -374,6 +402,32 @@ img {
   letter-spacing: 0.1em;
 }
 
+.freshness-tag {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 22px;
+  padding: 2px 6px;
+  align-items: center;
+  border: 1px solid currentColor;
+  font-family: var(--sans);
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  vertical-align: middle;
+}
+
+.freshness-tag--plan {
+  color: #ad4e37;
+  background: rgba(245, 245, 240, 0.52);
+}
+
+.freshness-tag--live {
+  color: #2f7769;
+  background: rgba(229, 239, 233, 0.76);
+}
+
 .day-stack {
   border-top: 1px solid var(--line-strong);
 }
@@ -510,9 +564,188 @@ img {
   font-weight: 900;
 }
 
+.official-mini > span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.official-mini strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.official-mini small {
+  color: var(--green);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+
 .official-mini svg {
   flex: 0 0 16px;
   color: var(--orange);
+}
+
+.pwa-card {
+  margin: 48px 22px 0;
+  padding: 20px;
+  border: 1px solid var(--line-strong);
+  background: rgba(245, 245, 240, 0.58);
+}
+
+.pwa-card__heading {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  align-items: start;
+  gap: 13px;
+}
+
+.pwa-card__icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  color: var(--paper-light);
+  background: var(--green);
+}
+
+.pwa-card__icon.is-offline {
+  background: #a94d36;
+}
+
+.pwa-card__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.pwa-card h2 {
+  margin: 4px 0 5px;
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.25;
+}
+
+.pwa-card__heading p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.offline-capabilities {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 17px;
+  gap: 8px;
+}
+
+.offline-capabilities span {
+  display: flex;
+  min-height: 42px;
+  padding: 8px;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.offline-capabilities svg {
+  flex: 0 0 16px;
+  color: var(--green);
+}
+
+.offline-capabilities .requires-online svg {
+  color: var(--orange);
+}
+
+.pwa-actions {
+  display: flex;
+  margin-top: 14px;
+  gap: 8px;
+}
+
+.pwa-actions:empty {
+  display: none;
+}
+
+.pwa-install-button,
+.pwa-update-button {
+  display: inline-flex;
+  min-height: 48px;
+  padding: 0 14px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  color: var(--paper-light);
+  background: var(--navy);
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.pwa-update-button {
+  border: 1px solid var(--line-strong);
+  color: var(--navy);
+  background: transparent;
+}
+
+.ios-install-guide {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  margin-top: 14px;
+  padding: 13px;
+  gap: 9px;
+  color: var(--navy);
+  background: #e1e6df;
+  font-size: 12px;
+}
+
+.ios-install-guide svg {
+  width: 20px;
+  height: 20px;
+  color: var(--green);
+}
+
+.ios-install-guide button {
+  grid-column: 2;
+  width: fit-content;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.offline-banner {
+  position: fixed;
+  top: calc(8px + env(safe-area-inset-top));
+  left: 50%;
+  z-index: 300;
+  display: flex;
+  width: calc(min(100% - 24px, 456px));
+  min-height: 48px;
+  padding: 9px 13px;
+  align-items: center;
+  gap: 9px;
+  color: var(--paper-light);
+  background: #8d432f;
+  box-shadow: 0 10px 28px rgba(12, 35, 43, 0.25);
+  font-size: 11px;
+  transform: translateX(-50%);
+}
+
+.offline-banner svg {
+  flex: 0 0 20px;
+}
+
+.offline-banner span {
+  display: flex;
+  flex-direction: column;
 }
 
 .back-bar {
@@ -655,6 +888,11 @@ img {
   font-size: 9px;
   font-weight: 900;
   letter-spacing: 0.14em;
+}
+
+.deadline-card small .freshness-tag {
+  margin-left: 5px;
+  letter-spacing: 0.06em;
 }
 
 .deadline-card strong {
@@ -1113,6 +1351,12 @@ img {
   font-size: 19px;
 }
 
+.route-warnings h2 .freshness-tag {
+  margin-left: auto;
+  color: #f1b19b;
+  background: transparent;
+}
+
 .route-warnings h2 svg {
   color: var(--day-color);
 }
@@ -1376,6 +1620,12 @@ img {
   font-size: 11px;
 }
 
+.official-card__copy .freshness-tag {
+  margin-top: 6px;
+  color: #9fcbbf;
+  background: transparent;
+}
+
 .official-card > svg {
   color: var(--orange);
 }
@@ -1408,6 +1658,13 @@ img {
   font-size: 9px;
   font-weight: 900;
   letter-spacing: 0.1em;
+}
+
+.risk-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .risk-card h3 {
@@ -1736,6 +1993,97 @@ img {
   color: var(--orange);
 }
 
+.freshness-legend {
+  display: grid;
+  margin-top: 18px;
+  gap: 9px;
+}
+
+.freshness-legend > div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  padding: 12px;
+  align-items: start;
+  gap: 10px;
+  border: 1px solid var(--line);
+  background: rgba(245, 245, 240, 0.45);
+}
+
+.freshness-legend p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
+.coverage-audit {
+  margin-top: 18px;
+  border: 1px solid var(--line-strong);
+  background: rgba(245, 245, 240, 0.5);
+}
+
+.coverage-audit summary {
+  display: flex;
+  min-height: 58px;
+  padding: 12px 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.coverage-audit summary::marker {
+  color: var(--orange);
+}
+
+.coverage-audit summary strong {
+  color: var(--green);
+}
+
+.coverage-audit__body {
+  border-top: 1px solid var(--line);
+}
+
+.coverage-audit__body > div {
+  display: grid;
+  grid-template-columns: 48px 1fr 20px;
+  min-height: 78px;
+  padding: 12px 14px;
+  align-items: center;
+  gap: 9px;
+}
+
+.coverage-audit__body > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.coverage-audit__body > div > span {
+  color: var(--orange);
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.coverage-audit__body p {
+  display: flex;
+  margin: 0;
+  flex-direction: column;
+}
+
+.coverage-audit__body p strong {
+  font-family: var(--serif);
+  font-size: 13px;
+}
+
+.coverage-audit__body p small {
+  color: var(--ink-soft);
+  font-size: 10px;
+}
+
+.coverage-audit__body svg {
+  color: var(--green);
+}
+
 .download-grid {
   display: grid;
   margin-top: 18px;
@@ -1870,6 +2218,11 @@ img {
   .progress-control,
   .important-note,
   .altitude-card {
+    margin-right: 17px;
+    margin-left: 17px;
+  }
+
+  .pwa-card {
     margin-right: 17px;
     margin-left: 17px;
   }

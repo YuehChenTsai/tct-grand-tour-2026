@@ -40,12 +40,14 @@ import {
   mapsSearch,
   officialLinks,
   policeStops,
+  pdfCoverage,
   safetyChecklist,
   stampStops,
   tripFacts,
   type DayPlan,
   type Stop,
 } from "./tripData";
+import { PwaInstallCard, PwaProvider } from "./PwaSupport";
 
 type MainView = "journey" | "route" | "safety";
 type JourneyView = "home" | "day" | "enroute";
@@ -86,10 +88,16 @@ function stopIcon(kind: Stop["kind"]) {
   }
 }
 
-function ExternalLink({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
+function ExternalLink({ href, children, className = "", onlineOnly = false }: {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
+  onlineOnly?: boolean;
+}) {
   return (
-    <a className={className} href={href} target="_blank" rel="noreferrer">
+    <a className={className} href={href} target="_blank" rel="noreferrer" data-online-only={onlineOnly || undefined}>
       {children}
+      {onlineOnly && <span className="sr-only">需要網路連線</span>}
     </a>
   );
 }
@@ -166,7 +174,7 @@ function HomeScreen({ onOpenDay }: { onOpenDay: (day: number) => void }) {
       <AppHeader />
 
       <section className="hero" aria-labelledby="hero-title">
-        <div className="eyebrow"><Compass weight="fill" /> TAIWAN COAST TO CREST</div>
+        <div className="eyebrow"><Compass weight="fill" /> 2026.09.25 - 09.28</div>
         <h1 id="hero-title">從最南，<br />一路切到最北。</h1>
         <p>鵝鑾鼻至富貴角，四天三夜汽車縱走。把每一個轉彎、補給和不能錯過的時間點，收進旅伴的手機。</p>
 
@@ -212,7 +220,7 @@ function HomeScreen({ onOpenDay }: { onOpenDay: (day: number) => void }) {
       <section className="important-note">
         <Warning weight="fill" />
         <div>
-          <span>全程最重要的時間點</span>
+          <span>全程最重要的時間點 <em className="freshness-tag freshness-tag--plan">計畫資料</em></span>
           <strong>D2 塔塔加路段 17:30 後可能管制</strong>
           <p>以 14:00 前進入為目標；遇封閉或現場管制，不闖、不繞小路。</p>
         </div>
@@ -227,13 +235,15 @@ function HomeScreen({ onOpenDay }: { onOpenDay: (day: number) => void }) {
         </div>
         <div className="official-mini-grid">
           {officialLinks.map((link) => (
-            <ExternalLink key={link.href} href={link.href} className="official-mini">
-              <span>{link.label}</span>
+            <ExternalLink key={link.href} href={link.href} className="official-mini" onlineOnly>
+              <span><strong>{link.label}</strong><small>即時資料</small></span>
               <ArrowSquareOut weight="bold" />
             </ExternalLink>
           ))}
         </div>
       </section>
+
+      <PwaInstallCard />
     </div>
   );
 }
@@ -250,6 +260,7 @@ function DayScreen({ day, onBack, onEnRoute }: { day: DayPlan; onBack: () => voi
         <div className="day-metrics">
           <span><Timer weight="bold" /> {day.start}–{day.finish}</span>
           <span><RouteIcon weight="bold" /> 約 {day.km} km</span>
+          <span><HouseLine weight="bold" /> {day.lodging}</span>
         </div>
       </section>
 
@@ -257,7 +268,7 @@ function DayScreen({ day, onBack, onEnRoute }: { day: DayPlan; onBack: () => voi
         <section className="deadline-card" aria-label="今日硬性時間">
           <span className="deadline-card__icon"><Timer weight="fill" /></span>
           <div>
-            <small>HARD DEADLINE</small>
+            <small>HARD DEADLINE <em className="freshness-tag freshness-tag--plan">計畫資料</em></small>
             <strong>{day.deadline}</strong>
           </div>
         </section>
@@ -300,6 +311,7 @@ function DayScreen({ day, onBack, onEnRoute }: { day: DayPlan; onBack: () => voi
                       {stop.detail && <p>{stop.detail}</p>}
                       {stop.address && <p><MapPin weight="fill" /> {stop.address}</p>}
                       {stop.sourceNote && <small>{stop.sourceNote}</small>}
+                      {stop.kind === "deadline" && <span className="freshness-tag freshness-tag--plan">計畫資料</span>}
                       <div className="stop-actions">
                         {stop.phone && <a href={`tel:${stop.phone}`}><Phone weight="fill" /> {stop.phone}</a>}
                         {stop.mapsQuery && <ExternalLink href={mapsSearch(stop.mapsQuery)}><NavigationArrow weight="fill" /> 地圖</ExternalLink>}
@@ -338,6 +350,7 @@ function DayScreen({ day, onBack, onEnRoute }: { day: DayPlan; onBack: () => voi
             <span className="kicker">ROAD NOTES</span>
             <h2>今天要記得</h2>
           </div>
+          <span className="freshness-tag freshness-tag--plan">計畫資料</span>
         </div>
         <ul>
           {day.cautions.map((item) => <li key={item}><Warning weight="fill" /><span>{item}</span></li>)}
@@ -453,7 +466,7 @@ function RouteScreen({ activeDay, setActiveDay }: { activeDay: number; setActive
 
       <figure className="route-map-large">
         <Image src={day.map} width={1100} height={620} unoptimized alt={`${day.route} 正視投影路線圖與編號節點`} />
-        <figcaption>依 KMZ 座標重分日界・路線僅供行前理解</figcaption>
+        <figcaption>依 KMZ 座標重分日界・正視投影 <span className="freshness-tag freshness-tag--plan">計畫資料</span></figcaption>
       </figure>
 
       <ExternalLink href={mapsDirections(day)} className="primary-action route-nav-action">
@@ -480,7 +493,7 @@ function RouteScreen({ activeDay, setActiveDay }: { activeDay: number; setActive
       </section>
 
       <section className="route-warnings">
-        <h2><Warning weight="fill" /> 此段提醒</h2>
+        <h2><Warning weight="fill" /> 此段提醒 <span className="freshness-tag freshness-tag--plan">計畫資料</span></h2>
         {day.cautions.map((item) => <p key={item}>{item}</p>)}
       </section>
     </div>
@@ -515,12 +528,13 @@ function SafetyScreen({ checked, toggleCheck, stamped, toggleStamp }: {
           {officialLinks.map((link, index) => {
             const Icon = index === 0 ? RoadHorizon : index === 1 ? Car : CloudSun;
             return (
-              <ExternalLink key={link.href} href={link.href} className="official-card">
+              <ExternalLink key={link.href} href={link.href} className="official-card" onlineOnly>
                 <span className="official-card__icon"><Icon weight="fill" /></span>
                 <span className="official-card__copy">
                   <small>{link.title}</small>
                   <strong>{link.label}</strong>
                   <span>{link.note}</span>
+                  <em className="freshness-tag freshness-tag--live">{link.freshness}</em>
                 </span>
                 <ArrowSquareOut weight="bold" />
               </ExternalLink>
@@ -540,7 +554,10 @@ function SafetyScreen({ checked, toggleCheck, stamped, toggleStamp }: {
           {criticalRisks.map((risk, index) => (
             <article className="risk-card" key={risk.title}>
               <span>0{index + 1}</span>
-              <div><small>{risk.level}</small><h3>{risk.title}</h3><p>{risk.note}</p></div>
+              <div>
+                <div className="risk-card__meta"><small>{risk.level}</small><em className="freshness-tag freshness-tag--plan">{risk.freshness}</em></div>
+                <h3>{risk.title}</h3><p>{risk.note}</p>
+              </div>
             </article>
           ))}
         </div>
@@ -655,9 +672,25 @@ function SafetyScreen({ checked, toggleCheck, stamped, toggleStamp }: {
           <div><strong>745 km</strong><span>文字規劃估算・D1–D4 為 185／210／150／200</span></div>
         </div>
         <p className="source-explainer"><Info weight="fill" /> 三種數字源自不同估算方式，不互相覆蓋；實際里程仍以當日導航、改道與車輛里程表為準。</p>
+        <div className="freshness-legend" aria-label="資料時效說明">
+          <div><span className="freshness-tag freshness-tag--plan">計畫資料</span><p>來自 PDF、文字規劃與 KMZ，供行前排程與風險提示，不代表目前道路已開放。</p></div>
+          <div><span className="freshness-tag freshness-tag--live">即時資料入口</span><p>公路局、1968 與氣象署的外部官方查詢，需要網路連線，並以現場管制為準。</p></div>
+        </div>
+        <details className="coverage-audit">
+          <summary><span>PDF 資料覆蓋表</span><strong>4 / 4 頁・100%</strong></summary>
+          <div className="coverage-audit__body">
+            {pdfCoverage.map((item) => (
+              <div key={item.page}>
+                <span>第 {item.page} 頁</span>
+                <p><strong>{item.title}</strong><small>{item.scope}</small></p>
+                <CheckCircle weight="fill" aria-label="已覆蓋" />
+              </div>
+            ))}
+          </div>
+        </details>
         <div className="download-grid">
-          <a href="/TCT-4D-guide.pdf" download><BookOpenText weight="fill" /><span><strong>完整行程 PDF</strong><small>保留原始四頁規劃</small></span><DownloadSimple weight="bold" /></a>
-          <a href="/Grand-Tour-TCT-4D.kmz" download><RouteIcon weight="fill" /><span><strong>原始路線 KMZ</strong><small>供 Google Earth 檢視</small></span><DownloadSimple weight="bold" /></a>
+          <a href="/TCT-4D-guide.pdf" download><BookOpenText weight="fill" /><span><strong>完整行程 PDF</strong><small>四頁原稿・已納入離線快取</small></span><DownloadSimple weight="bold" /></a>
+          <a href="/Grand-Tour-TCT-4D.kmz" download><RouteIcon weight="fill" /><span><strong>原始路線 KMZ</strong><small>正確經緯度・已納入離線快取</small></span><DownloadSimple weight="bold" /></a>
         </div>
       </section>
     </div>
@@ -700,9 +733,10 @@ export function TripCompanion() {
     values.includes(value) ? values.filter((item) => item !== value) : [...values, value];
 
   return (
-    <main id="top" className="app-shell">
-      <div className="paper-texture" aria-hidden="true" />
-      <div className="app-frame">
+    <PwaProvider>
+      <main id="top" className="app-shell">
+        <div className="paper-texture" aria-hidden="true" />
+        <div className="app-frame">
         {mainView === "journey" && journeyView === "home" && <HomeScreen onOpenDay={openDay} />}
         {mainView === "journey" && journeyView === "day" && (
           <DayScreen day={day} onBack={() => setJourneyView("home")} onEnRoute={() => setJourneyView("enroute")} />
@@ -724,8 +758,9 @@ export function TripCompanion() {
             toggleStamp={(index) => setStamped((current) => toggleValue(current, index))}
           />
         )}
-      </div>
-      <BottomNav active={mainView} onChange={changeMainView} />
-    </main>
+        </div>
+        <BottomNav active={mainView} onChange={changeMainView} />
+      </main>
+    </PwaProvider>
   );
 }

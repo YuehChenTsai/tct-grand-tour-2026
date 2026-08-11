@@ -8,10 +8,21 @@ export const metadata: Metadata = {
   },
   description: "鵝鑾鼻至富貴角四天三夜自駕縱走：完整時間線、正視路線圖、補給、救援與官方即時查詢入口。",
   applicationName: "TCT 切地瓜",
+  manifest: "/manifest.webmanifest",
   authors: [{ name: "TCT Grand Tour" }],
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
+    apple: "/apple-touch-icon.png",
+    other: [
+      { rel: "icon", url: "/pwa-192.png", sizes: "192x192", type: "image/png" },
+      { rel: "icon", url: "/pwa-512.png", sizes: "512x512", type: "image/png" },
+    ],
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "TCT 切地瓜",
   },
   openGraph: {
     title: "TCT 切地瓜｜鵝鑾鼻至富貴角",
@@ -47,6 +58,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="zh-Hant">
+      <head>
+        <link rel="preload" href="/fonts/tct-sans.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/tct-serif.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <meta name="mobile-web-app-capable" content="yes" />
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -1,0 +1,34 @@
+{
+  "id": "/",
+  "name": "TCT 切地瓜｜四天縱走旅程夥伴",
+  "short_name": "TCT 切地瓜",
+  "description": "鵝鑾鼻至富貴角四天三夜自駕縱走的離線旅程夥伴。",
+  "lang": "zh-Hant-TW",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e9eae4",
+  "theme_color": "#0e2c38",
+  "categories": ["travel", "navigation"],
+  "icons": [
+    {
+      "src": "/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

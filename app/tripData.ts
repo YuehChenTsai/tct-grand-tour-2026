@@ -14,6 +14,7 @@ export type DayPlan = {
   id: 1 | 2 | 3 | 4;
   short: string;
   date: string;
+  lodging: string;
   route: string;
   subtitle: string;
   km: number;
@@ -36,18 +37,21 @@ export const officialLinks = [
     title: "公路局・省道路況",
     label: "公路局 168",
     note: "省道封閉、施工與災情通阻",
+    freshness: "即時資料入口",
     href: "https://168.thb.gov.tw/",
   },
   {
     title: "高速公路局・國道路況",
     label: "1968",
     note: "國道路況、壅塞與替代道路",
+    freshness: "即時資料入口",
     href: "https://1968.freeway.gov.tw/",
   },
   {
     title: "中央氣象署",
     label: "氣象署天氣",
     note: "逐時天氣、豪雨與颱風資訊",
+    freshness: "即時資料入口",
     href: "https://www.cwa.gov.tw/",
   },
 ] as const;
@@ -146,7 +150,8 @@ export const days: DayPlan[] = [
   {
     id: 1,
     short: "南境入山",
-    date: "DAY 01",
+    date: "9/25・週五",
+    lodging: "那瑪夏／甲仙民宿",
     route: "鵝鑾鼻 → 那瑪夏",
     subtitle: "從台灣最南端沿山線進入布農部落",
     km: 195,
@@ -245,7 +250,8 @@ export const days: DayPlan[] = [
   {
     id: 2,
     short: "阿里山越嶺",
-    date: "DAY 02",
+    date: "9/26・週六",
+    lodging: "清境農場民宿",
     route: "那瑪夏 → 清境",
     subtitle: "阿里山、塔塔加、埔里，一天橫跨高山稜線",
     km: 240,
@@ -303,9 +309,17 @@ export const days: DayPlan[] = [
       },
       {
         time: "17:30",
-        title: "埔里・晚餐",
-        summary: "離開高山路段後休息，補充隔日用品。",
+        title: "抵達埔里・平安下山",
+        summary: "離開高山路段，先完整休息並確認全員狀態。",
         detail: "若進度延誤，先通知清境住宿方；疲勞就延長休息，不壓縮安全距離。",
+        kind: "drive",
+        mapsQuery: "埔里市區",
+      },
+      {
+        time: "18:00",
+        title: "埔里市區・晚餐",
+        summary: "用餐並補充隔日用品，為 D3 高山段保留體力。",
+        detail: "選擇可快速停車的餐廳，避免讓駕駛在晚間行程前過度疲勞。",
         kind: "food",
         mapsQuery: "埔里市區",
       },
@@ -334,7 +348,8 @@ export const days: DayPlan[] = [
       { label: "達邦部落", note: "山區聯絡道路", query: "達邦部落" },
       { label: "中油阿里山新站", note: "08:00–17:00", query: "台灣中油 阿里山新站" },
       { label: "中埔遊客中心", note: "PDF 原始路點・不納入主線導航", query: "中埔遊客中心", includeInDirections: false },
-      { label: "阿里山／塔塔加", note: "午餐、蓋章、查管制", query: "塔塔加遊客中心" },
+      { label: "阿里山遊樂區", note: "PDF 原始導航點", query: "阿里山國家森林遊樂區" },
+      { label: "塔塔加遊客中心", note: "午餐、蓋章、查管制", query: "塔塔加遊客中心" },
       { label: "埔里巨達站", note: "24 小時補油", query: "台灣中油 埔里巨達站" },
       { label: "清境住宿", note: "高山保暖", query: "清境農場 住宿" },
     ],
@@ -352,7 +367,8 @@ export const days: DayPlan[] = [
   {
     id: 3,
     short: "武嶺下蘭陽",
-    date: "DAY 03",
+    date: "9/27・週日",
+    lodging: "宜蘭三星鄉民宿",
     route: "清境 → 三星",
     subtitle: "登上武嶺 3,275m，再循台 7 甲下到蘭陽平原",
     km: 156,
@@ -449,7 +465,8 @@ export const days: DayPlan[] = [
   {
     id: 4,
     short: "北橫抵極北",
-    date: "DAY 04",
+    date: "9/28・週一",
+    lodging: "溫暖的家",
     route: "三星 → 富貴角",
     subtitle: "北橫、三峽、陽明山，完成最南到最北",
     km: 186,
@@ -564,21 +581,48 @@ export const criticalRisks = [
     level: "最高優先",
     title: "塔塔加夜間管制",
     note: "D2 以 14:00 前進入、17:30 前通過為目標；封閉時不闖管制。",
+    freshness: "計畫資料",
   },
   {
     level: "禁止改道",
     title: "縣道 89／力行產業道路",
     note: "D3 不把它當捷徑或替代道路；只走規劃主線。",
+    freshness: "計畫資料",
   },
   {
     level: "導航陷阱",
     title: "那瑪夏青山巷",
     note: "路窄且有落石風險，不因導航建議離開主線。",
+    freshness: "計畫資料",
   },
   {
     level: "交通管制",
     title: "陽德大道",
     note: "D4 優先走行義路／泉源路或 101 甲巴拉卡線。",
+    freshness: "計畫資料",
+  },
+] as const;
+
+export const pdfCoverage = [
+  {
+    page: 1,
+    title: "旅程總覽與四日速查",
+    scope: "總里程、最高點、管制時間、每日起訖、出發、PDF 里程、住宿、補給與提醒",
+  },
+  {
+    page: 2,
+    title: "D1、D2 完整時間軸",
+    scope: "D1 六個計畫節點、D2 八個計畫節點，以及三個清境賞月備選",
+  },
+  {
+    page: 3,
+    title: "D3、D4 完整時間軸",
+    scope: "D3 六個計畫節點與 D4 七個計畫節點，並保留修正後的現行補給資料",
+  },
+  {
+    page: 4,
+    title: "導航、救援與紀念章",
+    scope: "四日導航樞紐、八處派出所與十個紀念章項目",
   },
 ] as const;
 

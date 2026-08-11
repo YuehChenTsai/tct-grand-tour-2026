@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0e2c38" />
+    <title>目前沒有網路｜TCT 切地瓜</title>
+    <style>
+      @font-face{font-family:"TCT Sans";src:url("/fonts/tct-sans.woff2") format("woff2");font-weight:100 900;font-display:swap}
+      @font-face{font-family:"TCT Serif";src:url("/fonts/tct-serif.woff2") format("woff2");font-weight:100 900;font-display:swap}
+      :root{color:#16323a;background:#e9eae4;font-family:"TCT Sans",sans-serif}
+      *{box-sizing:border-box}
+      body{display:grid;min-height:100dvh;margin:0;padding:28px;place-items:center;background:#e9eae4 url("/paper-grain.png") repeat}
+      main{width:min(100%,420px);padding:32px 26px;border:1px solid rgba(22,50,58,.22);background:rgba(245,245,240,.78)}
+      span{color:#df7650;font-size:12px;font-weight:800;letter-spacing:.12em}
+      h1{margin:10px 0 14px;font-family:"TCT Serif",serif;font-size:40px;line-height:1.12}
+      p{margin:0;color:#53676b;line-height:1.75}
+      button{width:100%;min-height:52px;margin-top:24px;border:0;color:#f5f5f0;background:#0e2c38;font:800 15px "TCT Sans",sans-serif;cursor:pointer}
+      small{display:block;margin-top:18px;color:#6f7e80;line-height:1.6}
+    </style>
+  </head>
+  <body>
+    <main>
+      <span>OFFLINE MODE</span>
+      <h1>目前沒有網路。</h1>
+      <p>已儲存的四日行程、路線圖、安全資訊與電話仍可從旅程主畫面閱讀。</p>
+      <button type="button" onclick="location.reload()">重新開啟旅程</button>
+      <small>公路局、1968、氣象署與 Google Maps 需要網路連線，實際路況仍以官方及現場管制為準。</small>
+    </main>
+  </body>
+</html>
